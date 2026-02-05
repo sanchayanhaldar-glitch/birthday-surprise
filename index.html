@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy 18th Birthday 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<audio id="birthdaySong" src="happy-birthday.mp3"></audio>
+<body>
+
+  <!-- Screen 1: Loading -->
+  <div class="screen active" id="screen-loading">
+    <div class="card">
+      <div class="cake-area">
+  <div class="cake-emoji">🎂</div>
+  <div class="flame hidden" id="flame">🔥</div>
+</div>
+
+      <p>Loading your birthday surprise…</p>
+      <div class="progress">
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Intro -->
+  <div class="screen" id="screen-intro">
+    <div class="card">
+      <h1>A cutiepie was born 18 years ago 💕</h1>
+      <p>Yes, it’s YOU! A little surprise awaits…</p>
+      <button onclick="nextScreen()">🎁 Start the surprise</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Cake Decorate -->
+  <div class="screen" id="screen-cake">
+    <div class="card">
+      <div class="emoji big" id="cake">🎂</div>
+      <button id="decorateBtn" onclick="decorateCake()">✨ Decorate</button>
+      <button id="candleBtn" class="hidden" onclick="lightCandle()">🕯️ Light the candle</button>
+    </div>
+  </div>
+
+  <!-- Screen 4: Balloons -->
+  <div class="screen" id="screen-balloons">
+    <div class="card">
+      <h2>Pop all 4 balloons 🎈</h2>
+
+      <div class="balloons">
+        <div class="balloon" data-word="You're">🎈</div>
+        <div class="balloon" data-word="a">🎈</div>
+        <div class="balloon" data-word="Cutiee">🎈</div>
+        <div class="balloon" data-word="Yayyy 💖">🎈</div>
+      </div>
+
+      <div id="balloon-text"></div>
+
+      <button id="balloonNext" class="hidden" onclick="nextScreen()">Next →</button>
+    </div>
+  </div>
+
+  <!-- Screen 5: Special Message -->
+  <div class="screen" id="screen-message">
+    <div class="card">
+      <h2>A Special Message 💌</h2>
+      <p class="tap">Tap to open</p>
+
+      <div id="messageBox" onclick="openMessage()">
+        <p id="messageText" class="hidden">
+        ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ,ᴄᴜᴛɪᴇᴘɪᴇ❤️ ᴇᴠᴇɴ ᴛʜᴏᴜɢʜ ᴡᴇ ʜᴀᴠᴇɴ'ᴛ ᴍᴇᴛ ɪɴ ᴘᴇʀꜱᴏɴ ʏᴇᴛ, ʏᴏᴜ’ᴠᴇ Qᴜɪᴄᴋʟʏ ʙᴇᴄᴏᴍᴇ ᴍʏ ꜰᴀᴠᴏʀɪᴛᴇ ɴᴏᴛɪꜰɪᴄᴀᴛɪᴏɴ. ɪ ʀᴇᴀʟʟʏ ᴡɪꜱʜ ɪ ᴄᴏᴜʟᴅ ᴛᴇʟᴇᴘᴏʀᴛ ᴛʜᴇʀᴇ ᴛᴏ ᴄᴇʟᴇʙʀᴀᴛᴇ ᴡɪᴛʜ ʏᴏᴜ ᴘʀᴏᴘᴇʀʟʏ, ʙᴜᴛ ᴜɴᴛɪʟ ᴛʜᴇɴ, ɪ'ᴍ ꜱᴇɴᴅɪɴɢ ʏᴏᴜ ᴀ ʜᴜɢᴇ ʜᴜɢ ꜰʀᴏᴍ ʜᴇʀᴇ. ʜᴏᴘᴇ ʏᴏᴜʀ ᴅᴀʏ ɪꜱ ᴀꜱ ᴀᴍᴀᴢɪɴɢ ᴀꜱ ʏᴏᴜ ᴀʀᴇ!
+        </p>
+      </div>
+
+      <button id="messageNext" class="hidden" onclick="nextScreen()">Next →</button>
+    </div>
+  </div>
+
+  <!-- Screen 6: One Last Thing -->
+  <div class="screen" id="screen-last">
+    <div class="card">
+      <h2>One Last Thing… 🎁</h2>
+      <div class="emoji big gift" onclick="openGift()">🎁</div>
+      <p>Tap the gift</p>
+    </div>
+  </div>
+
+  <!-- Screen 7: Final Popup -->
+  <div class="screen" id="screen-final">
+    <div class="card">
+      <div class="emoji big">💖</div>
+      <h2>Lots of love for you</h2>
+      <p>
+        ᴏɴᴄᴇ ᴀɢᴀɪɴ, ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ!🎂 ɪᴛ ɪꜱ ʀᴀʀᴇ ᴛᴏ ᴄᴏɴɴᴇᴄᴛ ᴡɪᴛʜ ꜱᴏᴍᴇᴏɴᴇ ꜱᴏ ɪɴꜱᴛᴀɴᴛʟʏ,🫠 ᴀɴᴅ ɪ’ᴍ ꜱᴏ ɢʟᴀᴅ ɪ ꜰᴏᴜɴᴅ ʏᴏᴜ🫰🏻. ɪ ʜᴏᴘᴇ ʏᴏᴜʀ ᴅᴀʏ ɪꜱ ᴀꜱ ʙᴇᴀᴜᴛɪꜰᴜʟ ᴀꜱ ᴛʜᴇ ꜱᴍɪʟᴇ ʏᴏᴜ ᴘᴜᴛ ᴏɴ ᴍʏ ꜰᴀᴄᴇ ᴇᴠᴇʀʏ ᴛɪᴍᴇ ᴡᴇ ᴛᴀʟᴋ.😊 ɪ'ᴍ ꜱᴀᴠɪɴɢ ᴀ ʀᴇᴀʟ ɢɪꜰᴛ ꜰᴏʀ ᴡʜᴇɴ ᴡᴇ ꜰɪɴᴀʟʟʏ ᴍᴇᴇᴛ ꜱᴏᴍᴇᴅᴀʏ,🙃 ʙᴜᴛ ꜰᴏʀ ɴᴏᴡ, ꜱᴇɴᴅɪɴɢ ʏᴏᴜ ᴀʟʟ ᴍʏ ʟᴏᴠᴇ ᴅɪɢɪᴛᴀʟʟʏ!😇
+        Hope you loved your surprise 💕
+      </p>
+      <button onclick="location.reload()">🔁 Replay</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
